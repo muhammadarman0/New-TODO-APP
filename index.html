@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionOS Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Book Loader Overlay -->
+    <div id="loader" class="loader-container">
+        <div class="book-loader">
+            <div class="inner">
+                <div class="left"></div>
+                <div class="middle"></div>
+                <div class="right"></div>
+            </div>
+            <ul>
+                <li></li><li></li><li></li><li></li><li></li><li></li>
+                <li></li><li></li><li></li><li></li><li></li><li></li>
+            </ul>
+        </div>
+        <h2 class="loader-text">Loading Planner...</h2>
+    </div>
+
+    <div class="mesh-bg"></div>
+    <div class="mesh-bg-2"></div>
+    
+    <main class="glass-panel">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="greeting">
+                    <h1 id="greeting-text">Good Morning</h1>
+                    <p id="date-text">Today's Date</p>
+                </div>
+                <div class="weather-module">
+                    <select id="weather-select" class="glass-select" aria-label="Select City">
+                        <option value="auto">📍 Auto Detect</option>
+                        <option value="40.7128,-74.0060">🗽 New York</option>
+                        <option value="51.5074,-0.1278">🎡 London</option>
+                        <option value="35.6762,139.6503">🗼 Tokyo</option>
+                        <option value="48.8566,2.3522">🥐 Paris</option>
+                        <option value="25.2048,55.2708">🐪 Dubai</option>
+                    </select>
+                    <div id="weather-display" class="weather-pill">
+                        <i class="fas fa-circle-notch fa-spin"></i> Loading...
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <div class="input-glass">
+                <input type="text" id="todo-input" placeholder="What do you need to get done?">
+                <button id="add-btn" class="vision-btn primary">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Done</button>
+            </div>
+            <button id="delete-all-btn" class="vision-btn danger-text">
+                <i class="fas fa-trash-alt"></i> Delete All
+            </button>
+        </section>
+
+        <ul id="todo-list" class="task-list">
+            <!-- Tasks will go here -->
+        </ul>
+        
+        <div id="empty-state" class="empty-state">
+            <i class="fas fa-clipboard-check"></i>
+            <h3>All Caught Up</h3>
+            <p>You have no tasks matching this view.</p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
